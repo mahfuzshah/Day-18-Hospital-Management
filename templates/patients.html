@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h1, h2 {
+      color: #007bff;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      width: 100%;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    button {
+      grid-column: 1 / -1;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 14px 20px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+      user-select: none;
+    }
+
+    tr:hover {
+      background-color: #f1faff;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Patient Management</h1>
+
+  <form method="POST" action="">
+    {% csrf_token %}
+    
+    <div>
+      <label for="patientname">Patient Name</label>
+      <input type="text" id="patientname" name="patientname" placeholder="Enter Patient Name..." required />
+    </div>
+
+    <div>
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" placeholder="Enter Age..." required />
+    </div>
+
+    <div>
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="" disabled selected>--Select gender--</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number..." required />
+    </div>
+
+    <div>
+      <label for="address">Address</label>
+      <textarea id="address" name="address" rows="3" placeholder="Enter Address..."></textarea>
+    </div>
+
+    <div>
+      <label for="doctorname">Doctor</label>
+      <select id="doctorname" name="doctorname" required>
+        <option value="" disabled selected>--Select Doctor--</option>
+        {% for i in doctors %}
+          <option value="{{ i.id }}">{{ i.drname }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit">Add Patient</button>
+  </form>
+
+  <h2>Patient List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Doctor</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ p.patientname }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.gender }}</td>
+        <td>{{ p.phone }}</td>
+        <td>{{ p.address }}</td>
+        <td>{{ p.doctorname }}</td>
+        <td>
+          <a href="{% url 'editpatients' p.id %}">Edit</a> |
+          <a href="{% url 'patientdelete' p.id %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr class="no-data">
+        <td colspan="7">No patients added yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</body>
+</html>
+
+
+{% endblock body %}
+    
